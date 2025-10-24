@@ -70,7 +70,7 @@ import { ref, computed, onMounted } from 'vue';
 import TodoForm from './components/TodoForm.vue';
 import TodoItem from './components/TodoItem.vue';
 import ChatBox from './components/ChatBox.vue';
-import { Todo } from './types';
+import type { Todo } from '@/types';
 import { createTodo, updateTodo, removeTodo, fetchAllTodos } from './services/todoService';
 import { initDB } from './services/storage';
 
@@ -79,7 +79,7 @@ const filterStatus = ref<'all' | 'active' | 'completed'>('all');
 const isOnline = ref(navigator.onLine);
 
 const filteredTodos = computed(() => {
-  return todos.value.filter(todo => {
+  return todos.value.filter((todo: Todo) => {
     if (filterStatus.value === 'active') return !todo.completed;
     if (filterStatus.value === 'completed') return todo.completed;
     return true;
@@ -112,17 +112,17 @@ const addTodo = async (title: string, description?: string) => {
 };
 
 const toggleTodo = async (id: string) => {
-  const todo = todos.value.find(t => t.id === id);
+  const todo = todos.value.find((t: Todo) => t.id === id);
   if (todo) {
     const updated = await updateTodo(id, { completed: !todo.completed });
-    const index = todos.value.findIndex(t => t.id === id);
+    const index = todos.value.findIndex((t: Todo) => t.id === id);
     todos.value[index] = updated;
   }
 };
 
 const deleteTodo = async (id: string) => {
   await removeTodo(id);
-  todos.value = todos.value.filter(t => t.id !== id);
+  todos.value = todos.value.filter((t: Todo) => t.id !== id);
 };
 </script>
 
