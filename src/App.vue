@@ -68,8 +68,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import TodoForm from './components/TodoForm.vue';
+import TodoItem from './components/TodoItem.vue';
 import ChatBox from './components/ChatBox.vue';
-import type { Todo } from '@/types';
+import { Todo } from './types';
 import { createTodo, updateTodo, removeTodo, fetchAllTodos } from './services/todoService';
 import { initDB } from './services/storage';
 
@@ -99,8 +100,15 @@ onMounted(async () => {
 });
 
 const addTodo = async (title: string, description?: string) => {
-  const newTodo = await createTodo(title, description);
-  todos.value.push(newTodo);
+  console.log("[v0] addTodo called with:", title, description)
+  try {
+    const newTodo = await createTodo(title, description);
+    console.log("[v0] New todo created:", newTodo)
+    todos.value.push(newTodo);
+    console.log("[v0] Todo added to list, total todos:", todos.value.length)
+  } catch (error) {
+    console.error("[v0] Error in addTodo:", error)
+  }
 };
 
 const toggleTodo = async (id: string) => {

@@ -2,6 +2,8 @@ import type { Todo } from "../types"
 import { saveTodo, getTodos, deleteTodo, addToSyncQueue } from "./storage"
 
 export const createTodo = async (title: string, description?: string): Promise<Todo> => {
+  console.log("[v0] Creating todo with title:", title, "description:", description)
+
   const todo: Todo = {
     id: crypto.randomUUID(),
     title,
@@ -12,12 +14,22 @@ export const createTodo = async (title: string, description?: string): Promise<T
     syncStatus: "pending",
   }
 
-  await saveTodo(todo)
-  await addToSyncQueue({
-    type: "todo_added",
-    data: todo,
-    timestamp: new Date(),
-  })
+  console.log("[v0] Todo object created:", todo)
+
+  try {
+    await saveTodo(todo)
+    console.log("[v0] Todo saved to storage")
+
+    await addToSyncQueue({
+      type: "todo_added",
+      data: todo,
+      timestamp: new Date(),
+    })
+    console.log("[v0] Todo added to sync queue")
+  } catch (error) {
+    console.error("[v0] Error saving todo:", error)
+    throw error
+  }
 
   return todo
 }
