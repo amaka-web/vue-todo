@@ -23,7 +23,7 @@ export const sendMessage = async (text: string): Promise<ChatMessage> => {
   // Simulate bot response
   const botMessage: ChatMessage = {
     id: crypto.randomUUID(),
-    text: responses[Math.floor(Math.random() * responses.length)],
+    text: responses[Math.floor(Math.random() * responses.length)] || "Default response",
     timestamp: new Date(),
     sender: "bot",
   }

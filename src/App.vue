@@ -68,9 +68,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import TodoForm from './components/TodoForm.vue';
-import TodoItem from './components/TodoItem.vue';
 import ChatBox from './components/ChatBox.vue';
-import type{ Todo } from './types';
+import type { Todo } from '@/types';
 import { createTodo, updateTodo, removeTodo, fetchAllTodos } from './services/todoService';
 import { initDB } from './services/storage';
 
